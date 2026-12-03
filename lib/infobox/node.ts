@@ -7,6 +7,7 @@ import nodef, { LinkScale, Neighbour, Node as NodeData, NodeId } from "../utils/
 import { NodeInfo } from "../config_default.js";
 import { createChartVNode } from "./chart.js";
 import { ObjectsLinksAndNodes } from "../datadistributor.js";
+import { nodeWarningRules } from "./nodeWarnings.js";
 
 // `config.nodeAttr.value` may be either a function or a string. When it is a
 // string the renderer first looks for a `show<value>` helper in nodef and falls
@@ -252,6 +253,8 @@ export function Node(el: HTMLElement, node: NodeData, linkScale: LinkScale, node
       });
       attributeRows.push(h("tr", [h("th", _.t("node.gateway")), showGateway(node)]));
       const attributeTable = h("table", { props: { className: "attributes" } }, attributeRows);
+
+      containerChildren.push(...nodeWarningRules(node, config.nodeWarningRules));
 
       // Deprecation warning
       if (showEol) {

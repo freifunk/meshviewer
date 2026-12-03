@@ -84,4 +84,37 @@ describe("load", () => {
     expect(window.config.maxAge).toBe(defaultConfig.maxAge);
     expect(main).toHaveBeenCalledOnce();
   });
+
+  it("reports missing warning text without changing configured rules", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const rules = [
+      {
+        models: ["Router"],
+        affectedVersions: ["2023.2"],
+        severity: "error",
+        unknownText: "Unknown firmware",
+      },
+      {
+        models: ["Other Router"],
+        affectedVersions: ["2023.2"],
+        firmwarePrefix: "",
+        severity: "warning",
+        text: "Affected",
+        unknownText: " ",
+      },
+    ];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(new Response(JSON.stringify({ nodeWarningRules: rules }), { status: 200 })),
+    );
+
+    await load();
+
+    expect(window.config.nodeWarningRules).toEqual(rules);
+    expect(warn).toHaveBeenCalledTimes(2);
+    expect(warn).toHaveBeenCalledWith("config.nodeWarningRules[0].text must be a non-empty string");
+    expect(warn).toHaveBeenCalledWith("config.nodeWarningRules[1].unknownText must be a non-empty string");
+    expect(main).toHaveBeenCalledOnce();
+    warn.mockRestore();
+  });
 });
