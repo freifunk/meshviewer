@@ -278,6 +278,12 @@ Both the deprecation and the EOL warning can be turned off with `"deprecation_en
 
 You can insert custom HTML into the deprecation and eol warning via `"deprecation_text":""` and `"eol_text":""` respectively.
 
+`nodeWarningRules` displays warnings for listed models and affected Gluon major.minor versions. It ignores patch numbers and suffixes.
+Missing or unparseable firmware displays `unknownText`. These rules are independent of`deprecation_enabled`.
+Remove matching models from `deprecated` or `eol` to avoid duplicate warnings.
+
+See `config.example.json`.
+
 ```json
   "deprecation_text": "Hier kann ein eigener Text für die Deprecation Warning (inkl. HTML) stehen!", # text that gets displayed when a node with a device defined in deprecated (see below) is selected
   "eol_text": "Hier kann ein eigener Text für die End-of-Life Warnung (inkl. HTML) stehen!", # same as deprecated, but for eol

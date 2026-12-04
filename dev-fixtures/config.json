@@ -45,6 +45,31 @@
       "series": [{ "name": "Clients", "color": "#73BF69" }]
     }
   ],
+  "nodeWarningRules": [
+    {
+      "models": ["Ubiquiti EdgeRouter X", "Ubiquiti EdgeRouter X SFP"],
+      "affectedVersions": [
+        "2014.3",
+        "2014.4",
+        "2015.1",
+        "2016.1",
+        "2016.2",
+        "2017.1",
+        "2018.1",
+        "2018.2",
+        "2019.1",
+        "2020.1",
+        "2020.2",
+        "2021.1",
+        "2022.1",
+        "2023.1",
+        "2023.2"
+      ],
+      "severity": "error",
+      "text": "Dieses Gerät kann nicht automatisch auf die aktuelle Firmware aktualisiert werden. Eine manuelle Migration ist erforderlich. <a href='https://ffmuc.net/freifunkmuc/2025/11/07/edgerouter-deprecation/'>Weitere Informationen</a>",
+      "unknownText": "Dieses Gerät braucht unter Umständen ein manuelles Firmware-Update. <a href='https://ffmuc.net/freifunkmuc/2025/11/07/edgerouter-deprecation/'>Weitere Informationen</a>"
+    }
+  ],
   "fixedCenter": [
     [52.54, 13.0],
     [52.48, 13.45]

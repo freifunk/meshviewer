@@ -523,6 +523,108 @@
         "enabled": false,
         "branch": "stable"
       }
+    },
+    {
+      "node_id": "021122334416",
+      "hostname": "Mira",
+      "domain": "lab",
+      "firstseen": "@now-60d",
+      "lastseen": "@now",
+      "is_online": true,
+      "location": {
+        "latitude": 52.5085,
+        "longitude": 13.0865
+      },
+      "firmware": {
+        "release": "1.0.0",
+        "base": "gluon-v2025.1.2"
+      },
+      "uptime": "@now-12d",
+      "nproc": 4,
+      "loadavg": 0.2,
+      "memory_usage": 0.31,
+      "model": "Ubiquiti EdgeRouter X",
+      "clients": 0,
+      "clients_wifi24": 0,
+      "clients_wifi5": 0,
+      "clients_other": 0,
+      "is_gateway": false,
+      "addresses": ["fd00::16", "10.0.0.16"],
+      "gateway_nexthop": "021122334414",
+      "gateway": "021122334414",
+      "gateway6": "021122334414",
+      "autoupdater": {
+        "enabled": true,
+        "branch": "stable"
+      }
+    },
+    {
+      "node_id": "021122334417",
+      "hostname": "Hadar",
+      "domain": "lab",
+      "firstseen": "@now-60d",
+      "lastseen": "@now",
+      "is_online": true,
+      "location": {
+        "latitude": 52.5095,
+        "longitude": 13.0745
+      },
+      "firmware": {
+        "release": "1.0.0",
+        "base": "openwrt"
+      },
+      "uptime": "@now-12d",
+      "nproc": 4,
+      "loadavg": 0.2,
+      "memory_usage": 0.31,
+      "model": "Ubiquiti EdgeRouter X SFP",
+      "clients": 0,
+      "clients_wifi24": 0,
+      "clients_wifi5": 0,
+      "clients_other": 0,
+      "is_gateway": false,
+      "addresses": ["fd00::17", "10.0.0.17"],
+      "gateway_nexthop": "021122334414",
+      "gateway": "021122334414",
+      "gateway6": "021122334414",
+      "autoupdater": {
+        "enabled": true,
+        "branch": "stable"
+      }
+    },
+    {
+      "node_id": "021122334418",
+      "hostname": "Wega",
+      "domain": "lab",
+      "firstseen": "@now-60d",
+      "lastseen": "@now",
+      "is_online": true,
+      "location": {
+        "latitude": 52.4975,
+        "longitude": 13.0915
+      },
+      "firmware": {
+        "release": "1.0.0",
+        "base": "gluon-v2023.2.5+"
+      },
+      "uptime": "@now-12d",
+      "nproc": 4,
+      "loadavg": 0.2,
+      "memory_usage": 0.31,
+      "model": "Ubiquiti EdgeRouter X",
+      "clients": 0,
+      "clients_wifi24": 0,
+      "clients_wifi5": 0,
+      "clients_other": 0,
+      "is_gateway": false,
+      "addresses": ["fd00::18", "10.0.0.18"],
+      "gateway_nexthop": "021122334414",
+      "gateway": "021122334414",
+      "gateway6": "021122334414",
+      "autoupdater": {
+        "enabled": true,
+        "branch": "stable"
+      }
     }
   ],
   "links": [
@@ -631,6 +733,33 @@
       "target_addr": "02:11:22:33:44:14",
       "source_tp": 1200000,
       "target_tp": 1200000
+    },
+    {
+      "type": "other",
+      "source": "021122334416",
+      "target": "021122334414",
+      "source_addr": "02:11:22:33:44:16",
+      "target_addr": "02:11:22:33:44:14",
+      "source_tp": 1000000,
+      "target_tp": 1000000
+    },
+    {
+      "type": "other",
+      "source": "021122334417",
+      "target": "021122334414",
+      "source_addr": "02:11:22:33:44:17",
+      "target_addr": "02:11:22:33:44:14",
+      "source_tp": 1000000,
+      "target_tp": 1000000
+    },
+    {
+      "type": "other",
+      "source": "021122334418",
+      "target": "021122334414",
+      "source_addr": "02:11:22:33:44:18",
+      "target_addr": "02:11:22:33:44:14",
+      "source_tp": 1000000,
+      "target_tp": 1000000
     }
   ]
 }
