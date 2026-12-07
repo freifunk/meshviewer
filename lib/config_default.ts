@@ -105,6 +105,16 @@ export interface Geo {
   option?: GeoJSONOptions;
 }
 
+export interface NodeWarningRule {
+  models: string[];
+  firmwareField?: "base" | "release";
+  firmwarePrefix?: string;
+  affectedVersions: string[];
+  text: string;
+  unknownText: string;
+  severity: "warning" | "error";
+}
+
 export interface Config {
   siteName: string;
   dataPath: string[];
@@ -210,6 +220,7 @@ export interface Config {
   deprecated: string[];
   eol_text?: string;
   deprecation_text?: string;
+  nodeWarningRules: NodeWarningRule[];
   domainNames: Domain[];
   node_custom: string; // Custom node replacement regex
   devicePictures: string;
@@ -511,6 +522,7 @@ export const config: Config = {
   deprecation_enabled: true,
   eol_text: undefined,
   deprecation_text: undefined,
+  nodeWarningRules: [],
   domainNames: [],
   globalInfos: [],
   linkTypeInfos: [],

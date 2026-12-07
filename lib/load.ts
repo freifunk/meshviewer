@@ -5,6 +5,19 @@ import { showLoaderError } from "./utils/loader.js";
 const isPlainObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
+function warnInvalidNodeWarningText(rules: unknown) {
+  if (!Array.isArray(rules)) return;
+  rules.forEach((rule: unknown, index) => {
+    if (!isPlainObject(rule)) return;
+    for (const field of ["text", "unknownText"]) {
+      const text = rule[field];
+      if (typeof text !== "string" || !text.trim()) {
+        console.warn(`config.nodeWarningRules[${index}].${field} must be a non-empty string`);
+      }
+    }
+  });
+}
+
 // Recursively overlay the user-supplied config.json onto the built-in defaults.
 // config.json is entirely user-controlled, so we cannot rely on it to be
 // complete: any key it omits must keep its default. Nested objects merge key by
@@ -50,5 +63,6 @@ export const load = async () => {
     return;
   }
   window.config = deepMerge(defaultConfig, config);
+  warnInvalidNodeWarningText(window.config.nodeWarningRules);
   main();
 };
