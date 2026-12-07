@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-07T18:52:59.066Z",
+  "timestamp": "2026-12-07T20:11:21.887Z",
   "nodes": [
     {
       "node_id": "021122334401",
       "hostname": "Sirius",
       "domain": "lab",
-      "firstseen": "2026-12-01T18:52:59.066Z",
-      "lastseen": "2026-12-07T18:52:59.066Z",
+      "firstseen": "2026-12-01T20:11:21.887Z",
+      "lastseen": "2026-12-07T20:11:21.887Z",
       "is_online": true,
       "location": {
         "latitude": 52.5119,
@@ -16,7 +16,7 @@
         "release": "1.0.0",
         "base": "openwrt"
       },
-      "uptime": "2026-12-06T18:52:59.066Z",
+      "uptime": "2026-12-06T20:11:21.887Z",
       "nproc": 1,
       "loadavg": 0.12,
       "memory_usage": 0.32,
@@ -42,8 +42,8 @@
       "node_id": "1004",
       "hostname": "Vega",
       "domain": "lab",
-      "firstseen": "2026-11-30T18:52:59.066Z",
-      "lastseen": "2026-12-07T18:52:59.066Z",
+      "firstseen": "2026-11-30T20:11:21.887Z",
+      "lastseen": "2026-12-07T20:11:21.887Z",
       "is_online": true,
       "location": {
         "latitude": 52.5127,
@@ -53,7 +53,7 @@
         "release": "1.0.0",
         "base": "openwrt"
       },
-      "uptime": "2026-12-05T18:52:59.066Z",
+      "uptime": "2026-12-05T20:11:21.887Z",
       "nproc": 1,
       "loadavg": 0.2,
       "memory_usage": 0.28,
@@ -79,8 +79,8 @@
       "node_id": "node.a03",
       "hostname": "Arktur",
       "domain": "lab",
-      "firstseen": "2026-10-30T18:52:59.066Z",
-      "lastseen": "2026-12-07T18:52:59.066Z",
+      "firstseen": "2026-10-30T20:11:21.887Z",
+      "lastseen": "2026-12-07T20:11:21.887Z",
       "is_online": true,
       "location": {
         "latitude": 52.5219,
@@ -90,7 +90,7 @@
         "release": "1.0.0",
         "base": "openwrt"
       },
-      "uptime": "2026-12-04T18:52:59.066Z",
+      "uptime": "2026-12-04T20:11:21.887Z",
       "nproc": 1,
       "loadavg": 0.16,
       "memory_usage": 0.27,
@@ -116,8 +116,8 @@
       "node_id": "021122334404",
       "hostname": "Aldebaran",
       "domain": "lab",
-      "firstseen": "2026-10-29T18:52:59.066Z",
-      "lastseen": "2026-12-07T18:52:59.066Z",
+      "firstseen": "2026-10-29T20:11:21.887Z",
+      "lastseen": "2026-12-07T20:11:21.887Z",
       "is_online": true,
       "location": {
         "latitude": 52.5212,
@@ -127,7 +127,7 @@
         "release": "1.0.0",
         "base": "openwrt"
       },
-      "uptime": "2026-12-07T06:52:59.066Z",
+      "uptime": "2026-12-07T08:11:21.887Z",
       "nproc": 1,
       "loadavg": 0.08,
       "memory_usage": 0.21,
@@ -153,8 +153,8 @@
       "node_id": "rgl5x",
       "hostname": "Rigel",
       "domain": "lab",
-      "firstseen": "2026-11-27T18:52:59.066Z",
-      "lastseen": "2026-12-07T18:52:59.066Z",
+      "firstseen": "2026-11-27T20:11:21.887Z",
+      "lastseen": "2026-12-07T20:11:21.887Z",
       "is_online": true,
       "location": {
         "latitude": 52.4987,
@@ -164,7 +164,7 @@
         "release": "1.0.0",
         "base": "openwrt"
       },
-      "uptime": "2026-12-03T18:52:59.066Z",
+      "uptime": "2026-12-03T20:11:21.887Z",
       "nproc": 1,
       "loadavg": 0.24,
       "memory_usage": 0.31,
@@ -190,8 +190,8 @@
       "node_id": "021122334406",
       "hostname": "Deneb",
       "domain": "lab",
-      "firstseen": "2026-11-26T18:52:59.066Z",
-      "lastseen": "2026-12-06T14:52:59.066Z",
+      "firstseen": "2026-11-26T20:11:21.887Z",
+      "lastseen": "2026-12-06T16:11:21.887Z",
       "is_online": false,
       "location": {
         "latitude": 52.5001,
@@ -201,7 +201,7 @@
         "release": "1.0.0",
         "base": "openwrt"
       },
-      "uptime": "2026-12-05T20:52:59.066Z",
+      "uptime": "2026-12-05T22:11:21.887Z",
       "nproc": 1,
       "loadavg": 0.05,
       "memory_usage": 0.19,
@@ -227,8 +227,8 @@
       "node_id": "021122334407",
       "hostname": "Capella",
       "domain": "lab",
-      "firstseen": "2026-11-25T18:52:59.066Z",
-      "lastseen": "2026-12-05T12:52:59.066Z",
+      "firstseen": "2026-11-25T20:11:21.887Z",
+      "lastseen": "2026-12-05T14:11:21.887Z",
       "is_online": false,
       "location": {
         "latitude": 52.5074,
@@ -238,7 +238,7 @@
         "release": "1.0.0",
         "base": "openwrt"
       },
-      "uptime": "2026-12-05T04:52:59.066Z",
+      "uptime": "2026-12-05T06:11:21.887Z",
       "nproc": 1,
       "loadavg": 0.03,
       "memory_usage": 0.17,
@@ -264,8 +264,8 @@
       "node_id": "021122334408",
       "hostname": "Antares",
       "domain": "lab",
-      "firstseen": "2026-11-24T18:52:59.066Z",
-      "lastseen": "2026-12-07T18:52:59.066Z",
+      "firstseen": "2026-11-24T20:11:21.887Z",
+      "lastseen": "2026-12-07T20:11:21.887Z",
       "is_online": true,
       "location": {
         "latitude": 52.4995,
@@ -275,7 +275,7 @@
         "release": "1.0.0",
         "base": "openwrt"
       },
-      "uptime": "2026-12-06T06:52:59.066Z",
+      "uptime": "2026-12-06T08:11:21.887Z",
       "nproc": 1,
       "loadavg": 0.14,
       "memory_usage": 0.26,
@@ -301,8 +301,8 @@
       "node_id": "021122334409",
       "hostname": "Alderaan",
       "domain": "lab",
-      "firstseen": "2026-08-09T18:52:59.066Z",
-      "lastseen": "2026-11-17T18:52:59.066Z",
+      "firstseen": "2026-08-09T20:11:21.887Z",
+      "lastseen": "2026-11-17T20:11:21.887Z",
       "is_online": false,
       "location": {
         "latitude": 52.4892,
@@ -312,7 +312,7 @@
         "release": "1.0.0",
         "base": "openwrt"
       },
-      "uptime": "2026-11-13T18:52:59.066Z",
+      "uptime": "2026-11-13T20:11:21.887Z",
       "nproc": 1,
       "loadavg": 0.01,
       "memory_usage": 0.15,
@@ -338,8 +338,8 @@
       "node_id": "sparse.a77",
       "hostname": "Pollux",
       "domain": "lab",
-      "firstseen": "2026-12-04T18:52:59.066Z",
-      "lastseen": "2026-12-07T16:52:59.066Z",
+      "firstseen": "2026-12-04T20:11:21.887Z",
+      "lastseen": "2026-12-07T18:11:21.887Z",
       "is_online": false,
       "location": {
         "latitude": 52.5061,
@@ -351,8 +351,8 @@
       "node_id": "021122334410",
       "hostname": "Mizar",
       "domain": "lab",
-      "firstseen": "2026-11-29T18:52:59.066Z",
-      "lastseen": "2026-12-07T18:52:59.066Z",
+      "firstseen": "2026-11-29T20:11:21.887Z",
+      "lastseen": "2026-12-07T20:11:21.887Z",
       "is_online": true,
       "location": {
         "latitude": 52.4992,
@@ -362,7 +362,7 @@
         "release": "1.0.0",
         "base": "openwrt"
       },
-      "uptime": "2026-12-07T12:52:59.066Z",
+      "uptime": "2026-12-07T14:11:21.887Z",
       "nproc": 1,
       "loadavg": 0.22,
       "memory_usage": 0.36,
@@ -388,8 +388,8 @@
       "node_id": "021122334411",
       "hostname": "Alcor",
       "domain": "lab",
-      "firstseen": "2026-11-30T18:52:59.066Z",
-      "lastseen": "2026-12-07T18:52:59.066Z",
+      "firstseen": "2026-11-30T20:11:21.887Z",
+      "lastseen": "2026-12-07T20:11:21.887Z",
       "is_online": true,
       "location": {
         "latitude": 52.5005,
@@ -399,7 +399,7 @@
         "release": "1.0.0",
         "base": "openwrt"
       },
-      "uptime": "2026-12-07T13:52:59.066Z",
+      "uptime": "2026-12-07T15:11:21.887Z",
       "nproc": 4,
       "loadavg": 0.18,
       "memory_usage": 0.41,
@@ -425,8 +425,8 @@
       "node_id": "021122334412",
       "hostname": "Castor",
       "domain": "lab",
-      "firstseen": "2026-12-01T18:52:59.066Z",
-      "lastseen": "2026-12-07T18:52:59.066Z",
+      "firstseen": "2026-12-01T20:11:21.887Z",
+      "lastseen": "2026-12-07T20:11:21.887Z",
       "is_online": true,
       "location": {
         "latitude": 52.4978,
@@ -436,7 +436,7 @@
         "release": "1.0.0",
         "base": "openwrt"
       },
-      "uptime": "2026-12-07T09:52:59.066Z",
+      "uptime": "2026-12-07T11:11:21.887Z",
       "nproc": 2,
       "loadavg": 0.12,
       "memory_usage": 0.29,
@@ -462,8 +462,8 @@
       "node_id": "021122334413",
       "hostname": "Procyon",
       "domain": "lab",
-      "firstseen": "2026-12-03T18:52:59.066Z",
-      "lastseen": "2026-12-07T18:52:59.066Z",
+      "firstseen": "2026-12-03T20:11:21.887Z",
+      "lastseen": "2026-12-07T20:11:21.887Z",
       "is_online": true,
       "location": {
         "latitude": 52.496,
@@ -473,7 +473,7 @@
         "release": "1.0.0",
         "base": "openwrt"
       },
-      "uptime": "2026-12-07T16:52:59.066Z",
+      "uptime": "2026-12-07T18:11:21.887Z",
       "nproc": 1,
       "loadavg": 0.06,
       "memory_usage": 0.22,
@@ -499,8 +499,8 @@
       "node_id": "021122334414",
       "hostname": "Polaris",
       "domain": "lab",
-      "firstseen": "2026-09-08T18:52:59.066Z",
-      "lastseen": "2026-12-07T18:52:59.066Z",
+      "firstseen": "2026-09-08T20:11:21.887Z",
+      "lastseen": "2026-12-07T20:11:21.887Z",
       "is_online": true,
       "location": {
         "latitude": 52.502,
@@ -510,7 +510,7 @@
         "release": "1.0.0",
         "base": "openwrt"
       },
-      "uptime": "2026-11-12T18:52:59.066Z",
+      "uptime": "2026-11-12T20:11:21.887Z",
       "nproc": 4,
       "loadavg": 0.44,
       "memory_usage": 0.39,
@@ -536,8 +536,8 @@
       "node_id": "021122334415",
       "hostname": "Spica",
       "domain": "lab",
-      "firstseen": "2026-08-29T18:52:59.066Z",
-      "lastseen": "2026-12-07T18:52:59.066Z",
+      "firstseen": "2026-08-29T20:11:21.887Z",
+      "lastseen": "2026-12-07T20:11:21.887Z",
       "is_online": true,
       "location": {
         "latitude": 52.4948,
@@ -547,7 +547,7 @@
         "release": "1.0.0",
         "base": "openwrt"
       },
-      "uptime": "2026-10-28T18:52:59.066Z",
+      "uptime": "2026-10-28T20:11:21.887Z",
       "nproc": 4,
       "loadavg": 0.51,
       "memory_usage": 0.47,
@@ -573,8 +573,8 @@
       "node_id": "021122334416",
       "hostname": "Mira",
       "domain": "lab",
-      "firstseen": "2026-10-08T18:52:59.066Z",
-      "lastseen": "2026-12-07T18:52:59.066Z",
+      "firstseen": "2026-10-08T20:11:21.887Z",
+      "lastseen": "2026-12-07T20:11:21.887Z",
       "is_online": true,
       "location": {
         "latitude": 52.5085,
@@ -584,7 +584,7 @@
         "release": "1.0.0",
         "base": "gluon-v2025.1.2"
       },
-      "uptime": "2026-11-25T18:52:59.066Z",
+      "uptime": "2026-11-25T20:11:21.887Z",
       "nproc": 4,
       "loadavg": 0.2,
       "memory_usage": 0.31,
@@ -610,8 +610,8 @@
       "node_id": "021122334417",
       "hostname": "Hadar",
       "domain": "lab",
-      "firstseen": "2026-10-08T18:52:59.066Z",
-      "lastseen": "2026-12-07T18:52:59.066Z",
+      "firstseen": "2026-10-08T20:11:21.887Z",
+      "lastseen": "2026-12-07T20:11:21.887Z",
       "is_online": true,
       "location": {
         "latitude": 52.5095,
@@ -621,7 +621,7 @@
         "release": "1.0.0",
         "base": "openwrt"
       },
-      "uptime": "2026-11-25T18:52:59.066Z",
+      "uptime": "2026-11-25T20:11:21.887Z",
       "nproc": 4,
       "loadavg": 0.2,
       "memory_usage": 0.31,
@@ -647,8 +647,8 @@
       "node_id": "021122334418",
       "hostname": "Wega",
       "domain": "lab",
-      "firstseen": "2026-10-08T18:52:59.066Z",
-      "lastseen": "2026-12-07T18:52:59.066Z",
+      "firstseen": "2026-10-08T20:11:21.887Z",
+      "lastseen": "2026-12-07T20:11:21.887Z",
       "is_online": true,
       "location": {
         "latitude": 52.4975,
@@ -658,7 +658,7 @@
         "release": "1.0.0",
         "base": "gluon-v2023.2.5+"
       },
-      "uptime": "2026-11-25T18:52:59.066Z",
+      "uptime": "2026-11-25T20:11:21.887Z",
       "nproc": 4,
       "loadavg": 0.2,
       "memory_usage": 0.31,
