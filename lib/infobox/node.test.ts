@@ -85,3 +85,40 @@ describe("node infobox warnings", () => {
     expect(JSON.stringify(patch.mock.lastCall?.[1])).toContain("model warning");
   });
 });
+
+describe("node infobox gateway row", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    patch.mockClear();
+  });
+
+  it("stacks the IPv6 gateway below the IPv4 gateway when present", () => {
+    vi.stubGlobal("document", { createElement: () => ({}) });
+    vi.stubGlobal("window", {
+      config: {
+        ...config,
+        nodeAttr: [],
+        devicePictures: "",
+      },
+      router: {},
+    });
+    const device = {
+      node_id: "id",
+      hostname: "router",
+      neighbours: [],
+      gateway_nexthop: "nexthop",
+      gateway: "gw4",
+      gateway6: "gw6",
+    } as unknown as NodeData;
+    const infobox = Node({ appendChild() {} } as unknown as HTMLElement, device, () => "", {});
+
+    infobox.render();
+    const vnode = JSON.stringify(patch.mock.lastCall?.[1]);
+    expect(vnode).toContain("gateway-6");
+    expect(vnode).toContain("IPv6");
+
+    const singleStack = { ...device, gateway6: undefined };
+    infobox.setData({ nodeDict: { id: singleStack } } as never);
+    expect(JSON.stringify(patch.mock.lastCall?.[1])).not.toContain("gateway-6");
+  });
+});

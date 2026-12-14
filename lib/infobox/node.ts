@@ -91,7 +91,7 @@ export function Node(el: HTMLElement, node: NodeData, linkScale: LinkScale, node
     ];
 
     if (node.gateway6 !== undefined) {
-      gatewayCols.push(h("span", [nodeIdLink(node.gateway6), h("br"), "IPv6"]));
+      gatewayCols.push(h("span", { props: { className: "gateway-6" } }, [nodeIdLink(node.gateway6), h("br"), "IPv6"]));
     }
 
     return h("td", { props: { className: "gateway" } }, gatewayCols);
