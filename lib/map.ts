@@ -147,7 +147,7 @@ export const Map = function (linkScale: LinkScale, sidebar: ReturnType<typeof Si
       function (layer) {
         if (!isDestroyed) {
           geoLayers.push(layer);
-          layer.addTo(map);
+          layer.addTo(map).bringToBack();
         }
       },
       fetch,
