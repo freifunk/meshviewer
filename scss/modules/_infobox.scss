@@ -1,8 +1,7 @@
 @use "variables";
 
 .infobox {
-  .clients,
-  .gateway {
+  .clients {
     display: flex;
     flex-flow: wrap;
 
@@ -11,9 +10,27 @@
       text-align: center;
     }
 
-    .ion-people,
+    .ion-people {
+      font-size: 1.5em;
+    }
+  }
+
+  // [nexthop] [->] [gateway] columns; the IPv6 gateway stacks in the gateway column (#566).
+  .gateway {
+    align-items: center;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+
+    span {
+      text-align: center;
+    }
+
     .ion-arrow-right-c {
       font-size: 1.5em;
+    }
+
+    .gateway-6 {
+      grid-column: 3;
     }
   }
 

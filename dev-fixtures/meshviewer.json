@@ -29,7 +29,7 @@
       "addresses": ["fd00::11", "10.0.0.11"],
       "gateway_nexthop": "1004",
       "gateway": "1004",
-      "gateway6": "1004",
+      "gateway6": "021122334415",
       "autoupdater": {
         "enabled": true,
         "branch": "stable"
