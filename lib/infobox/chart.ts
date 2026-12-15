@@ -60,6 +60,30 @@ function parseRelativeMs(t: string): number {
   return Date.now() - v * (mult[m[2]!] ?? 1e3);
 }
 
+// Keep only the last tick per formatted label (#403).
+export function uniqueTickValues<T>(ticks: T[], format: (tick: T) => string): T[] {
+  const lastByLabel = new Map<string, T>();
+  for (const tick of ticks) {
+    lastByLabel.set(format(tick), tick);
+  }
+  return ticks.filter((tick) => lastByLabel.get(format(tick)) === tick);
+}
+
+// Pick an x-axis tick format that fits the visible span (#403).
+export function xAxisTickFormatter(spanMs: number): (d: Date) => string {
+  if (spanMs <= 864e5) {
+    return timeFormat("%H:%M");
+  }
+  if (spanMs <= 2 * 864e5) {
+    const time = timeFormat("%H:%M");
+    const day = timeFormat("%d.%m.");
+    return function (d: Date) {
+      return d.getHours() === 0 && d.getMinutes() === 0 ? day(d) : time(d);
+    };
+  }
+  return timeFormat("%d.%m.");
+}
+
 function applySubst(query: string, subst: Record<string, string>): string {
   let q = query;
   for (const [k, v] of Object.entries(subst)) {
@@ -182,8 +206,10 @@ function renderD3Chart(
 
   const fmt = suffix ? (v: NumberValue) => d3Format(spec)(v) + suffix : d3Format(spec);
 
+  const yTickValues = uniqueTickValues(yScale.ticks(4), (tick) => fmt(tick));
+
   const yAxis = axisLeft(yScale)
-    .ticks(4)
+    .tickValues(yTickValues)
     .tickFormat((d) => fmt(d));
 
   // Probe y-axis label width by rendering into a temporary SVG in the DOM
@@ -207,15 +233,15 @@ function renderD3Chart(
     .attr("class", "node-chart-grid")
     .call(
       axisLeft(yScale)
-        .ticks(4)
+        .tickValues(yTickValues)
         .tickSize(-innerWidth)
         .tickFormat(() => ""),
     );
 
   // Pick an x-axis tick format that fits the visible span: time-of-day for
-  // short ranges (<= 2 days), day.month otherwise.
+  // short ranges, day.month otherwise.
   const spanMs = xDomain[1] - xDomain[0];
-  const xTickFormat = spanMs <= 2 * 864e5 ? timeFormat("%H:%M") : timeFormat("%d.%m.");
+  const xTickFormat = xAxisTickFormatter(spanMs);
 
   svg
     .append("g")
