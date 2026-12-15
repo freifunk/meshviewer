@@ -44,6 +44,7 @@ export const ForceGraph = function (linkScale: LinkScale, sidebar: ReturnType<ty
   let intLinks: MapLink[] = [];
   let movetoTimer: ReturnType<typeof setTimeout>;
   let initial = 1.8;
+  let positioned = false;
 
   const NODE_RADIUS_DRAG = 10;
   const NODE_RADIUS_SELECT = 15;
@@ -86,6 +87,13 @@ export const ForceGraph = function (linkScale: LinkScale, sidebar: ReturnType<ty
       x: (canvas.width + sidebar.getWidth()) / 2 - x * k,
       y: canvas.height / 2 - y * k,
     };
+
+    if (!positioned) {
+      positioned = true;
+      transformPosition(end);
+      redraw();
+      return;
+    }
 
     const start = { x: transform.x, y: transform.y, k: transform.k };
 
