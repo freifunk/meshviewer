@@ -16,16 +16,51 @@ export function attributeEntry(children: VNode[], label: string, value: string |
 export function showStat(linkInfo: LinkInfo, subst: ReplaceMapping): VNode {
   let content: VNode;
   if (linkInfo.image) {
-    content = h("img", {
+    const src = listReplaceUrl(linkInfo.image, subst);
+    const spinner = h("span", {
+      class: { "stat-loading-spinner": true },
+      attrs: { "aria-hidden": "true" },
+    });
+    const img = h("img", {
       props: {
-        src: listReplaceUrl(linkInfo.image, subst),
+        src,
         width: linkInfo.width,
         height: linkInfo.height,
         alt: _.t("loading", { name: linkInfo.name }),
       },
+      on: {
+        load: function (e: Event) {
+          const target = e.target as HTMLImageElement | null;
+          const wrapper = target?.closest(".stat-img-container") as HTMLElement | null;
+          if (wrapper) {
+            wrapper.classList.remove("is-loading");
+            wrapper.classList.remove("is-error");
+            wrapper.classList.add("is-loaded");
+          }
+        },
+        error: function (e: Event) {
+          const target = e.target as HTMLImageElement | null;
+          const wrapper = target?.closest(".stat-img-container") as HTMLElement | null;
+          if (target) {
+            target.style.display = "none";
+          }
+          if (wrapper) {
+            wrapper.classList.remove("is-loading");
+            wrapper.classList.remove("is-loaded");
+            wrapper.classList.add("is-error");
+          }
+        },
+      },
     });
+    content = h(
+      "span",
+      {
+        class: { "stat-img-container": true, "is-loading": true },
+      },
+      [spinner, img],
+    );
   } else {
-    content = h("p", listReplace(linkInfo.title, subst));
+    content = h("p", listReplace(linkInfo.title ?? linkInfo.name ?? "", subst));
   }
 
   if (linkInfo.href) {
@@ -37,7 +72,7 @@ export function showStat(linkInfo: LinkInfo, subst: ReplaceMapping): VNode {
           props: {
             href: listReplaceUrl(linkInfo.href, subst),
             target: "_blank",
-            title: listReplace(linkInfo.title, subst),
+            title: listReplace(linkInfo.title ?? linkInfo.name ?? "", subst),
           },
         },
         content,
@@ -46,7 +81,6 @@ export function showStat(linkInfo: LinkInfo, subst: ReplaceMapping): VNode {
   }
   return h("div", content);
 }
-
 export const showDevicePicture = function showDevicePicture(pictures: string, subst: ReplaceMapping) {
   if (!pictures) {
     return null;
