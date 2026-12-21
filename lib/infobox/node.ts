@@ -1,4 +1,13 @@
-import { h, classModule, eventListenersModule, init, propsModule, styleModule, VNode } from "snabbdom";
+import {
+  h,
+  attributesModule,
+  classModule,
+  eventListenersModule,
+  init,
+  propsModule,
+  styleModule,
+  VNode,
+} from "snabbdom";
 import { _ } from "../utils/language.js";
 
 import { Heading, SortTable } from "../sorttable.js";
@@ -17,7 +26,7 @@ type NodeFieldValue = string | number | VNode | undefined;
 type NodefShowers = Record<string, ((n: NodeData) => NodeFieldValue) | undefined>;
 type NodeRecord = Record<string, NodeFieldValue>;
 
-const patch = init([classModule, propsModule, styleModule, eventListenersModule]);
+const patch = init([attributesModule, classModule, propsModule, styleModule, eventListenersModule]);
 
 function showStatImg(nodeInfo: NodeInfo, node: NodeData): VNode {
   const config = window.config;

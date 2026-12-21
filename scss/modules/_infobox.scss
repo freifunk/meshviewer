@@ -99,6 +99,23 @@
   }
 }
 
+.stat-img-container {
+  .stat-error-msg {
+    display: none;
+    font-size: 0.85em;
+  }
+
+  &.is-error {
+    .stat-loading-spinner {
+      display: none;
+    }
+
+    .stat-error-msg {
+      display: inline;
+    }
+  }
+}
+
 @keyframes stat-spin {
   to {
     transform: rotate(360deg);

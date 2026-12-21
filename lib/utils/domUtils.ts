@@ -21,6 +21,13 @@ export function showStat(linkInfo: LinkInfo, subst: ReplaceMapping): VNode {
       class: { "stat-loading-spinner": true },
       attrs: { "aria-hidden": "true" },
     });
+    const errorFallback = h(
+      "span",
+      {
+        class: { "stat-error-msg": true },
+      },
+      linkInfo.name,
+    );
     const img = h("img", {
       props: {
         src,
@@ -57,7 +64,7 @@ export function showStat(linkInfo: LinkInfo, subst: ReplaceMapping): VNode {
       {
         class: { "stat-img-container": true, "is-loading": true },
       },
-      [spinner, img],
+      [spinner, img, errorFallback],
     );
   } else {
     content = h("p", listReplace(linkInfo.title ?? linkInfo.name ?? "", subst));
