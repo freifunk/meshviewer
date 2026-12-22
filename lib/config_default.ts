@@ -44,7 +44,7 @@ export interface Domain {
 
 interface Info {
   name: string;
-  title: string;
+  title?: string;
   href: string;
   image?: string;
   width?: string;
@@ -83,7 +83,7 @@ export interface Chart {
 }
 
 export interface Link {
-  title: string;
+  title?: string;
   href: string;
 }
 

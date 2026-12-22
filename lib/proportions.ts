@@ -1,6 +1,15 @@
 import * as d3Interpolate from "d3-interpolate";
 import moment, { Moment } from "moment";
-import { classModule, eventListenersModule, h, init, propsModule, styleModule, VNode } from "snabbdom";
+import {
+  attributesModule,
+  classModule,
+  eventListenersModule,
+  h,
+  init,
+  propsModule,
+  styleModule,
+  VNode,
+} from "snabbdom";
 import { DataDistributor, Filter, GenericFilter, ObjectsLinksAndNodes } from "./datadistributor.js";
 import { GenericNodeFilter } from "./filters/genericnode.js";
 import * as helper from "./utils/helper.js";
@@ -88,7 +97,7 @@ const statusFieldMapping: Record<StatusFieldKey, MappingEntry> = {
   },
 };
 
-const patch = init([classModule, propsModule, styleModule, eventListenersModule]);
+const patch = init([attributesModule, classModule, propsModule, styleModule, eventListenersModule]);
 
 export const Proportions = function (filterManager: ReturnType<typeof DataDistributor>) {
   const self: {

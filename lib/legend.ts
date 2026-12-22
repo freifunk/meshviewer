@@ -57,7 +57,7 @@ export const Legend = function (language: ReturnType<typeof Language>): CanSetDa
         p.appendChild(document.createElement("br"));
         config.linkList.forEach(function (link) {
           const a = document.createElement("a");
-          a.innerText = link.title;
+          a.innerText = link.title ?? "";
           a.href = link.href;
           p.appendChild(a);
         });

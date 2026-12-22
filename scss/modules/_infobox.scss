@@ -72,3 +72,52 @@
     resize: vertical;
   }
 }
+.stat-img-container {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.5em;
+  min-height: 24px;
+  position: relative;
+
+  .stat-loading-spinner {
+    animation: stat-spin 0.8s linear infinite;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    border-top-color: transparent;
+    display: none;
+    height: 16px;
+    width: 16px;
+  }
+
+  &.is-loading .stat-loading-spinner {
+    display: inline-block;
+  }
+
+  &.is-loaded .stat-loading-spinner,
+  &.is-error .stat-loading-spinner {
+    display: none;
+  }
+}
+
+.stat-img-container {
+  .stat-error-msg {
+    display: none;
+    font-size: 0.85em;
+  }
+
+  &.is-error {
+    .stat-loading-spinner {
+      display: none;
+    }
+
+    .stat-error-msg {
+      display: inline;
+    }
+  }
+}
+
+@keyframes stat-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

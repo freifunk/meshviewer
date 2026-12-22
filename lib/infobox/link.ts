@@ -1,4 +1,13 @@
-import { classModule, eventListenersModule, h, init, propsModule, styleModule, VNode } from "snabbdom";
+import {
+  attributesModule,
+  classModule,
+  eventListenersModule,
+  h,
+  init,
+  propsModule,
+  styleModule,
+  VNode,
+} from "snabbdom";
 import { _ } from "../utils/language.js";
 import * as helper from "../utils/helper.js";
 import { LinkInfo } from "../config_default.js";
@@ -6,7 +15,7 @@ import { ObjectsLinksAndNodes } from "../datadistributor.js";
 import { Link as LinkData, LinkScale } from "../utils/node.js";
 import { createChartVNode } from "./chart.js";
 
-const patch = init([classModule, propsModule, styleModule, eventListenersModule]);
+const patch = init([attributesModule, classModule, propsModule, styleModule, eventListenersModule]);
 
 function showStatImg(images: VNode[], linkInfo: LinkInfo, link: LinkData, time: string) {
   const subst: ReplaceMapping = {

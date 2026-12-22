@@ -8,6 +8,7 @@ const patch = vi.hoisted(() => vi.fn((_old: unknown, vnode: unknown) => vnode));
 vi.mock("snabbdom", async () => ({
   h: (await import("snabbdom/build/h.js")).h,
   init: () => patch,
+  attributesModule: {},
   classModule: {},
   eventListenersModule: {},
   propsModule: {},
