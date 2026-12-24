@@ -1,6 +1,9 @@
 // Default import: a namespace snapshots leaflet's exports before the plugin below adds maplibreGL.
 import L from "leaflet";
 import "@maplibre/maplibre-gl-leaflet";
+import { setWorkerUrl } from "maplibre-gl";
+// MapLibre 6 does not find its worker inside a bundle, so Vite has to build it and pass the URL.
+import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 
 import { ClientLayer } from "./map/clientlayer.js";
 import { LabelLayer } from "./map/labellayer.js";
@@ -13,6 +16,8 @@ import { ObjectsLinksAndNodes } from "./datadistributor.js";
 import { StyledMarker, StyledPolyline } from "./map/labellayer.js";
 import { loadGeoLayers } from "./map/geoUtils.js";
 import { Notice } from "./map/notice.js";
+
+setWorkerUrl(maplibreWorkerUrl);
 
 const options = {
   worldCopyJump: true,
