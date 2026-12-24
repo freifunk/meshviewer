@@ -24,15 +24,24 @@ jobs:
           path: build
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
+      # The artifact comes from the PR's own build, so treat its content as untrusted.
       - id: pr
-        run: echo "number=$(cat build/.pr-number)" >> "$GITHUB_OUTPUT"
+        run: |
+          number="$(cat build/.pr-number)"
+          if [[ ! "$number" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::.pr-number is not a pull request number"
+            exit 1
+          fi
+          echo "number=$number" >> "$GITHUB_OUTPUT"
       - run: rm build/.pr-number
       - uses: actions/checkout@v7
         with:
           ref: gh-pages
           path: gh-pages
       - name: Remove stale assets from prior pushes to this PR
-        run: rm -rf "gh-pages/pr-preview/pr-${{ steps.pr.outputs.number }}"
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+        run: rm -rf "gh-pages/pr-preview/pr-${PR_NUMBER}"
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
