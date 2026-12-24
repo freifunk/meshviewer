@@ -59,7 +59,7 @@
     "d3-timer": "^3.0.2",
     "d3-zoom": "^3.0.1",
     "leaflet": "^1.9.4",
-    "maplibre-gl": "^6.16.0",
+    "maplibre-gl": "^6.23.0",
     "moment": "^2.31.0",
     "navigo": "^8.11.1",
     "node-polyglot": "2.6.0",
