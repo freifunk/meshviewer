@@ -33,6 +33,18 @@ jobs:
             exit 1
           fi
           echo "number=$number" >> "$GITHUB_OUTPUT"
+      # A valid number could still name someone else's PR. Its head must be the commit that was built.
+      - name: Check that the PR number belongs to this build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          BUILT_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          head_sha="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" --jq .head.sha)"
+          if [[ "$head_sha" != "$BUILT_SHA" ]]; then
+            echo "::error::PR #${PR_NUMBER} does not have the built commit as its head"
+            exit 1
+          fi
       - run: rm build/.pr-number
       - uses: actions/checkout@v7
         with:
