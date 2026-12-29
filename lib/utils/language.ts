@@ -10,6 +10,32 @@ export let _: Polyglot & { phrases?: Record<string, string> } = new Polyglot({
   allowMissing: true,
 });
 
+type RelativeTimeFn = (n: number, withoutSuffix: boolean) => string;
+
+/**
+ * Some languages need another grammatical case without a suffix: "vor 3 Tagen" (3 days ago),
+ * but "3 Tage" (3 days) for the uptime. A locale can provide these forms as
+ * relativeTimeWithoutSuffix; without them relativeTime is used for both.
+ */
+export function relativeTimeSpec(momentjs: {
+  relativeTime?: Record<string, string>;
+  relativeTimeWithoutSuffix?: Record<string, string>;
+}): Record<string, string | RelativeTimeFn> | undefined {
+  const { relativeTime, relativeTimeWithoutSuffix } = momentjs;
+  if (!relativeTime || !relativeTimeWithoutSuffix) {
+    return relativeTime;
+  }
+  const spec: Record<string, string | RelativeTimeFn> = { ...relativeTime };
+  for (const [key, plain] of Object.entries(relativeTimeWithoutSuffix)) {
+    const suffixed = relativeTime[key];
+    if (key === "future" || key === "past" || suffixed === undefined) {
+      continue;
+    }
+    spec[key] = (n, withoutSuffix) => (withoutSuffix ? plain : suffixed).replace("%d", String(n));
+  }
+  return spec;
+}
+
 export const Language = function () {
   let router: Router;
   const config = window.config;
@@ -55,6 +81,7 @@ export const Language = function () {
     momentjs?: {
       calendar?: Record<string, string>;
       relativeTime?: Record<string, string>;
+      relativeTimeWithoutSuffix?: Record<string, string>;
     };
     [k: string]: unknown;
   }
@@ -73,7 +100,7 @@ export const Language = function () {
           LLLL: "dddd, D. MMMM YYYY HH:mm",
         },
         calendar: translationJson.momentjs.calendar,
-        relativeTime: translationJson.momentjs.relativeTime,
+        relativeTime: relativeTimeSpec(translationJson.momentjs),
       });
     }
   }
