@@ -37,7 +37,12 @@
     "link": "Odkaz ||| Odkazy",
     "node": "Uzel ||| Uzly",
     "new": "Nové uzly",
-    "missing": "Zmizelé uzly"
+    "missing": "Zmizelé uzly",
+    "chartName": "Název",
+    "chartMean": "Průměr",
+    "chartLast": "Poslední",
+    "chartMax": "Max",
+    "chartMin": "Min"
   },
   "location": {
     "location": "Poloha",

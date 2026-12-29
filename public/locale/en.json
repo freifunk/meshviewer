@@ -38,6 +38,11 @@
     "node": "Node |||| Nodes",
     "new": "New nodes",
     "missing": "Disappeared nodes",
+    "chartName": "Name",
+    "chartMean": "Mean",
+    "chartLast": "Last",
+    "chartMax": "Max",
+    "chartMin": "Min",
     "chartNoData": "%{name}: No data",
     "chartError": "%{name}: Error loading chart"
   },

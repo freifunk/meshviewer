@@ -37,7 +37,12 @@
     "link": "Bağlantı ||| Bağlantılar",
     "node": "Düğüm ||| Düğümler",
     "new": "Yeni düğümler",
-    "missing": "Kaybolan düğümler"
+    "missing": "Kaybolan düğümler",
+    "chartName": "Ad",
+    "chartMean": "Ortalama",
+    "chartLast": "Son",
+    "chartMax": "Maks",
+    "chartMin": "Min"
   },
   "location": {
     "location": "Konum",
