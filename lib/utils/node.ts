@@ -70,6 +70,31 @@ export interface Node {
   autoupdater: Autoupdater;
 }
 
+const IPV4 = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
+const IPV6_CHARS = /^[0-9a-f:.]+$/i;
+
+/**
+ * URL host for an address reported by a node: IPv4 as is, IPv6 in brackets.
+ * Undefined for link-local addresses and for anything that is not an IP address.
+ */
+export function ipLinkHost(ip: unknown): string | undefined {
+  if (typeof ip !== "string" || ip.toLowerCase().startsWith("fe80:")) {
+    return undefined;
+  }
+  if (IPV4.test(ip)) {
+    return ip;
+  }
+  if (!ip.includes(":") || !IPV6_CHARS.test(ip)) {
+    return undefined;
+  }
+  try {
+    new URL("http://[" + ip + "]/");
+  } catch {
+    return undefined;
+  }
+  return "[" + ip + "]";
+}
+
 function showBar(value: string, width: number, warning: boolean) {
   return h("span", { props: { className: "bar" + (warning ? " warning" : "") } }, [
     h("span", {
@@ -216,12 +241,13 @@ const self = {
         parts.push(h("br"));
       }
 
-      if (ip.indexOf("fe80:") === 0) {
+      const host = ipLinkHost(ip);
+      if (host === undefined) {
         parts.push(ip);
       } else {
-        // Bracket notation is only valid for IPv6 literals; IPv4 must stay unbracketed
-        const host = ip.indexOf(":") !== -1 ? "[" + ip + "]" : ip;
-        parts.push(h("a", { props: { href: "http://" + host + "/", target: "_blank" } }, ip));
+        parts.push(
+          h("a", { props: { href: "http://" + host + "/", target: "_blank", rel: "noopener noreferrer" } }, ip),
+        );
       }
     });
     return h("td", parts);
