@@ -156,29 +156,34 @@ export const main = () => {
     timestamp: string;
   }
 
-  function update() {
-    return Promise.all(config.dataPath.map((p) => helper.getJSON<RawData>(p))).then(handleData);
+  function fetchData() {
+    return Promise.all(config.dataPath.map((p) => helper.getJSON<RawData>(p)));
   }
 
-  update()
-    .then(function (nodesData) {
-      return new Promise(function (resolve, reject) {
-        let count = 0;
-        function waitForLanguage() {
-          if (Object.keys(_.phrases ?? {}).length > 0) {
-            resolve(nodesData);
-          } else if (count > 500) {
-            reject(new Error("translation not loaded after 10 seconds"));
-          } else {
-            setTimeout(waitForLanguage, 20);
-          }
-          count++;
-        }
-        waitForLanguage();
-      });
-    })
-    .then(function (nodesData) {
-      const data = nodesData as ObjectsLinksAndNodes;
+  function update() {
+    return fetchData().then(handleData);
+  }
+
+  // handleData creates moment objects, which keep the locale that is active at that time.
+  // Both are loaded in parallel, but the data is only processed once the language is there.
+  const languageLoaded = new Promise<void>(function (resolve, reject) {
+    let count = 0;
+    function waitForLanguage() {
+      if (Object.keys(_.phrases ?? {}).length > 0) {
+        resolve();
+      } else if (count > 500) {
+        reject(new Error("translation not loaded after 10 seconds"));
+      } else {
+        setTimeout(waitForLanguage, 20);
+      }
+      count++;
+    }
+    waitForLanguage();
+  });
+
+  Promise.all([fetchData(), languageLoaded])
+    .then(function ([rawData]) {
+      const data = handleData(rawData);
       const gui = Gui(language);
       gui.setData(data);
       router.setData(data);
