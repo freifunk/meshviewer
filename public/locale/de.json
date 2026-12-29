@@ -38,6 +38,11 @@
     "node": "Knoten",
     "new": "Neue Knoten",
     "missing": "Verschwundene Knoten",
+    "chartName": "Name",
+    "chartMean": "Durchschnitt",
+    "chartLast": "Zuletzt",
+    "chartMax": "Max",
+    "chartMin": "Min",
     "chartNoData": "%{name}: Keine Daten",
     "chartError": "%{name}: Fehler beim Laden des Diagramms"
   },

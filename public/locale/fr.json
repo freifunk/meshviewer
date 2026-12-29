@@ -37,7 +37,12 @@
     "link": "Connexion |||| Connexions",
     "node": "Nœud |||| Nœuds",
     "new": "Nouveaux nœuds",
-    "missing": "Nœuds disparus"
+    "missing": "Nœuds disparus",
+    "chartName": "Nom",
+    "chartMean": "Moyenne",
+    "chartLast": "Dernier",
+    "chartMax": "Max",
+    "chartMin": "Min"
   },
   "location": {
     "location": "Lieu",

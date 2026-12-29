@@ -295,7 +295,9 @@ function renderD3Chart(
     h("thead", [
       h(
         "tr",
-        ["", "Name", "Mean", "Last", "Max", "Min"].map((t) => h("th", t)),
+        ["", "node.chartName", "node.chartMean", "node.chartLast", "node.chartMax", "node.chartMin"].map((key) =>
+          h("th", key && _.t(key)),
+        ),
       ),
     ]),
     h("tbody", rows),
