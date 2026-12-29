@@ -14,7 +14,7 @@ vi.mock("./language.js", () => ({
 }));
 
 import { h } from "snabbdom";
-import nodef from "./node.js";
+import nodef, { ipLinkHost } from "./node.js";
 
 describe("node utils with sparse nodes", () => {
   it("returns undefined for missing optional node attributes instead of crashing", () => {
@@ -46,11 +46,38 @@ describe("node utils with sparse nodes", () => {
     const td = nodef.showIPs(node) as any;
 
     expect(td.args[1]).toEqual([
-      h("a", { props: { href: "http://10.200.7.237/", target: "_blank" } }, "10.200.7.237"),
+      h("a", { props: { href: "http://10.200.7.237/", target: "_blank", rel: "noopener noreferrer" } }, "10.200.7.237"),
       h("br"),
-      h("a", { props: { href: "http://[2001:db8::1]/", target: "_blank" } }, "2001:db8::1"),
+      h("a", { props: { href: "http://[2001:db8::1]/", target: "_blank", rel: "noopener noreferrer" } }, "2001:db8::1"),
       h("br"),
       "fe80::1",
+    ]);
+  });
+
+  it("links only IP addresses, everything else stays text", () => {
+    const notLinked = [
+      "host.example",
+      "1.2.3.4.host.example",
+      "2001:db8::1]/@host.example",
+      "300.1.1.1",
+      "2001:db8::g",
+      "FE80::1",
+      "1.2.3",
+      "::ffff:192.0.2.1x",
+    ];
+    for (const ip of notLinked) {
+      expect(ipLinkHost(ip), ip).toBeUndefined();
+    }
+    expect(ipLinkHost(5)).toBeUndefined();
+    expect(ipLinkHost("192.0.2.1")).toBe("192.0.2.1");
+    expect(ipLinkHost("2001:db8:122:1::1")).toBe("[2001:db8:122:1::1]");
+    expect(ipLinkHost("::ffff:192.0.2.1")).toBe("[::ffff:192.0.2.1]");
+
+    const td = nodef.showIPs({ addresses: ["host.example", "2001:db8::1"] } as any) as any;
+    expect(td.args[1]).toEqual([
+      h("a", { props: { href: "http://[2001:db8::1]/", target: "_blank", rel: "noopener noreferrer" } }, "2001:db8::1"),
+      h("br"),
+      "host.example",
     ]);
   });
 
