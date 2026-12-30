@@ -14,5 +14,6 @@
     "noUnusedLocals": true,
     "noUncheckedIndexedAccess": true
   },
-  "include": ["lib", "vite-env.d.ts"]
+  "include": ["lib", "vite-env.d.ts"],
+  "exclude": ["lib/**/*.test.ts"]
 }
