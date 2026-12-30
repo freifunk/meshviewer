@@ -191,36 +191,36 @@ export const ForceGraph = function (linkScale: LinkScale, sidebar: ReturnType<ty
     .on("tick", redraw)
     .alphaDecay(0.025);
 
+  // Moves the node at once: a quick click or drop can end before the next tick.
+  function pinNode(node: MapNode, x: number, y: number) {
+    node.x = node.fx = transform.invertX(x);
+    node.y = node.fy = transform.invertY(y);
+  }
+
   const drag = d3Drag
     .drag()
     .subject(function (event) {
       const e = transform.invert([event.x, event.y]);
       const node = force?.find(e[0], e[1], NODE_RADIUS_DRAG);
 
-      if (node !== undefined) {
-        node.x = event.x;
-        node.y = event.y;
-        return node;
-      }
-      return undefined;
+      // Screen coordinates, like the pointer, so that d3-drag adds no offset.
+      return node && { x: event.x, y: event.y, node };
     })
     .on("start", function (event) {
       if (!event.active && force) {
         force.alphaTarget(FORCE_ALPHA).restart();
       }
-      event.subject.fx = transform.invertX(event.subject.x);
-      event.subject.fy = transform.invertY(event.subject.y);
+      pinNode(event.subject.node, event.x, event.y);
     })
     .on("drag", function (event) {
-      event.subject.fx = transform.invertX(event.x);
-      event.subject.fy = transform.invertY(event.y);
+      pinNode(event.subject.node, event.x, event.y);
     })
     .on("end", function (event) {
       if (!event.active && force) {
         force.alphaTarget(0);
       }
-      event.subject.fx = null;
-      event.subject.fy = null;
+      event.subject.node.fx = null;
+      event.subject.node.fy = null;
     });
 
   const canvasEl = d3Selection.select(el).append("canvas").on("click", onClick);
