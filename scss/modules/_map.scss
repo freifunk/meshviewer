@@ -59,6 +59,8 @@
 }
 
 .map {
+  // Lets the map notice size itself by the map height (cqh).
+  container-type: size;
   height: 100%;
   width: 100%;
 }
@@ -69,9 +71,20 @@
   box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
   color: variables.$color-black;
   font-size: variables.$font-size-map-control;
+  margin: 0 10px;
   max-width: 24rem;
   padding: 0.5rem 2rem 0.5rem 0.75rem;
   position: relative;
+
+  // The subtracted height is taken by the controls above and below the notice.
+  .map-notice-lines {
+    max-height: max(2.5rem, 100cqh - 251px);
+    overflow-y: auto;
+
+    @media screen and (max-width: map.get(variables.$grid-breakpoints, lg) - 1) {
+      max-height: max(2.5rem, 100cqh - 190px);
+    }
+  }
 
   p {
     margin: 0.2rem 0;
@@ -90,4 +103,9 @@
     right: 0.25rem;
     top: 0.25rem;
   }
+}
+
+// The open layer list would push the notice over the top controls.
+.leaflet-bottom:has(.leaflet-control-layers-expanded) .map-notice {
+  display: none;
 }
