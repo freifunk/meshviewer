@@ -3,6 +3,7 @@ import { h, VNode } from "snabbdom";
 import { _ } from "./utils/language.js";
 import { Heading, SortTable } from "./sorttable.js";
 import * as helper from "./utils/helper.js";
+import { compareClients } from "./utils/compareClients.js";
 import { Node } from "./utils/node.js";
 import { CanSetData, ObjectsLinksAndNodes } from "./datadistributor.js";
 import { CanRender } from "./container.js";
@@ -51,7 +52,7 @@ const headings: Heading<Node>[] = [
     name: "node.clients",
     class: "ion-people",
     sort: function (a, b) {
-      return a.clients - b.clients;
+      return compareClients(a.clients, b.clients);
     },
     reverse: true,
   },

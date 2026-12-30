@@ -12,6 +12,7 @@ import { _ } from "../utils/language.js";
 
 import { Heading, SortTable } from "../sorttable.js";
 import * as helper from "../utils/helper.js";
+import { compareClients } from "../utils/compareClients.js";
 import nodef, { LinkScale, Neighbour, Node as NodeData, NodeId } from "../utils/node.js";
 import { NodeInfo } from "../config_default.js";
 import { createChartVNode } from "./chart.js";
@@ -174,7 +175,7 @@ export function Node(el: HTMLElement, node: NodeData, linkScale: LinkScale, node
       name: "node.clients",
       class: "ion-people",
       sort: function (a: Neighbour, b: Neighbour) {
-        return a.node.clients - b.node.clients;
+        return compareClients(a.node.clients, b.node.clients);
       },
       reverse: true,
     },

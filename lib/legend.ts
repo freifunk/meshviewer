@@ -16,7 +16,7 @@ export const Legend = function (language: ReturnType<typeof Language>): CanSetDa
       const totalOnlineNodes = data.nodes.online.length;
       const totalClients = helper.sum(
         data.nodes.online.map(function (node) {
-          return node.clients;
+          return node.clients || 0;
         }),
       );
       const totalGateways = helper.sum(
