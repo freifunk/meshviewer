@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { Language } from "./language.js";
 import { Router } from "./router.js";
 
 describe("Router.deepUrl", () => {
@@ -89,5 +90,72 @@ describe("Router.customRoute language change", () => {
 
     expect(hashSetter).toHaveBeenCalledWith("/en/map");
     expect(reload).toHaveBeenCalled();
+  });
+});
+
+describe("Router.customRoute language typed into the address", () => {
+  const reload = vi.fn<() => void>();
+
+  beforeEach(() => {
+    reload.mockReset();
+    vi.stubGlobal("location", { hash: "", reload });
+    vi.stubGlobal("window", { config: { supportedLocale: ["en", "cz", "de"] } });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  function visit(current: string, typed: string) {
+    const fakeRouter = {
+      state: { lang: current, view: "map" },
+      language: Language(),
+      init: true,
+      resetView: vi.fn(),
+      getParams: () => ({}),
+      paramsToUrl: Router.prototype.paramsToUrl,
+      generateLink: Router.prototype.generateLink,
+    };
+    const match = { data: [typed, "map", undefined, undefined, undefined, undefined, undefined] };
+
+    Router.prototype.customRoute.call(fakeRouter as never, match as never);
+  }
+
+  it.each([
+    ["en", "cs"],
+    ["en", "cz"],
+    ["cz", "de"],
+  ])("reloads from %s to %s", (current, typed) => {
+    visit(current, typed);
+
+    expect(reload).toHaveBeenCalled();
+  });
+
+  it.each([
+    ["cz", "cs"],
+    ["cz", "cz"],
+    ["en", "xx"],
+    ["cz", "xx"],
+  ])("stays on %s for %s", (current, typed) => {
+    visit(current, typed);
+
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it.each(["#/cs", "#/cs/", "#/cs?x=1", "#/cs/map"])("reads the language from %s", (hash) => {
+    vi.stubGlobal("location", { hash });
+    const fakeRouter = { state: { lang: "en" }, language: Language() };
+
+    Router.prototype.getLang.call(fakeRouter as never);
+
+    expect(fakeRouter.state.lang).toBe("cz");
+  });
+
+  it.each(["#/xx", "#/DE", "#/xx/map"])("leaves the language alone for %s", (hash) => {
+    vi.stubGlobal("location", { hash });
+    const fakeRouter = { state: { lang: "de" }, language: Language() };
+
+    expect(Router.prototype.getLang.call(fakeRouter as never)).toBeNull();
+    expect(fakeRouter.state.lang).toBe("de");
   });
 });

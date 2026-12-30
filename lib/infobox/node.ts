@@ -292,7 +292,7 @@ export function Node(el: HTMLElement, node: NodeData, linkScale: LinkScale, node
       containerChildren.push(attributeTable);
 
       // Neighbours
-      containerChildren.push(h("h3", _.t("node.link", node.neighbours.length) + " (" + node.neighbours.length + ")"));
+      containerChildren.push(h("h3", _.t("node.links") + " (" + node.neighbours.length + ")"));
       if (node.neighbours.length > 0) {
         tableNeighbour.setData(node.neighbours);
         if (tableNeighbour.vnode) {

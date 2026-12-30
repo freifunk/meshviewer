@@ -64,6 +64,10 @@ function devFixturesPlugin() {
 
 export default defineConfig(({ command, mode }) => ({
   base: "./",
+  // Test the moment build that the app bundles. Node would load the CommonJS one, which finds locales by itself.
+  test: {
+    alias: [{ find: /^moment$/, replacement: resolve(import.meta.dirname, "node_modules/moment/dist/moment.js") }],
+  },
   resolve: {
     alias: {
       "@fonts": resolve(import.meta.dirname, "assets/fonts"),

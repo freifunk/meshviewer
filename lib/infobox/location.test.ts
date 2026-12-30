@@ -2,7 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getJSON } from "../utils/helper.js";
 import { location } from "./location.js";
 
-vi.mock("../utils/language.js", () => ({ _: { t: (key: string) => key, locale: () => "en" } }));
+const locale = vi.hoisted(() => vi.fn(() => "en"));
+vi.mock("../utils/language.js", async (original) => ({
+  ...(await original()),
+  _: { t: (key: string) => key, locale },
+}));
 vi.mock("../utils/helper.js", () => ({ getJSON: vi.fn() }));
 
 interface FakeElement {
@@ -44,6 +48,15 @@ describe("location", () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+  });
+
+  it("asks for a Czech address as cs", () => {
+    locale.mockReturnValueOnce("cz");
+    vi.mocked(getJSON).mockResolvedValue({});
+
+    location(createElement("div") as unknown as HTMLElement, { lat: 50.1, lng: 8.6, zoom: 18 });
+
+    expect(getJSON).toHaveBeenLastCalledWith(expect.stringMatching(/&accept-language=cs$/));
   });
 
   it("shows the reverse geocoded address as text", async () => {
