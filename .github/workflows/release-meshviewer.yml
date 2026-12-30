@@ -7,16 +7,13 @@ on:
 jobs:
   meshviewer-release:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: [24.x]
     steps:
       - uses: actions/checkout@v7
-      - name: Use Node.js ${{ matrix.node-version }}
+      - name: Use Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node-version }}
-      - run: npm install
+          node-version-file: .nvmrc
+      - run: npm ci
       - run: npm run build
       - run: "cd build; zip -r ../meshviewer-build.zip .; cd .."
       - name: Create and Upload Release Asset
