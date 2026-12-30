@@ -267,6 +267,11 @@ export class LabelLayer extends L.GridLayer {
     }
     this._onThemeChange = () => this.updateLayer();
     document.documentElement.addEventListener("themechange", this._onThemeChange);
+    // Widths and placement measured before the web font arrived are those of the fallback font.
+    const fonts = ["300 11px Assistant", "700 11px Assistant"];
+    if (!fonts.every((font) => document.fonts.check(font))) {
+      Promise.allSettled(fonts.map((font) => document.fonts.load(font))).then(() => this.updateLayer());
+    }
     return this;
   }
 
