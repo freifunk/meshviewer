@@ -185,8 +185,10 @@ export const main = () => {
     .then(function ([rawData]) {
       const data = handleData(rawData);
       const gui = Gui(language);
-      gui.setData(data);
+      // The router needs the data first: applying the filters from the URL rewrites the address,
+      // which already resolves the route, and resolve() does not run it a second time.
       router.setData(data);
+      gui.setData(data);
       router.resolve();
       postHashToParent();
 
