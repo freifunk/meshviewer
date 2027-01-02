@@ -106,7 +106,8 @@ export const Nodelist = function (): CanSetData & CanRender {
       const nodesList = nodesData.nodes.all.map(function (node) {
         const nodeData = Object.create(node);
         if (node.is_online) {
-          nodeData.uptime = now.valueOf() - new Date(node.uptime).getTime();
+          // Some nodes report no uptime, which would show as NaN and break the sort.
+          nodeData.uptime = node.uptime ? now.valueOf() - new Date(node.uptime).getTime() : 0;
         } else {
           nodeData.uptime = node.lastseen.valueOf() - now.valueOf();
         }
