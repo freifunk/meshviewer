@@ -5,7 +5,7 @@
     "uptime": "Çalışma süresi",
     "links": "Bağlantılar",
     "clients": "Müşteriler",
-    "localClients": "Clients in the local cloud",
+    "localClients": "Yerel buluttaki müşteriler",
     "distance": "Mesafe",
     "connectionType": "Bağlantı türü",
     "tq": "İletim kalitesi",
@@ -16,15 +16,15 @@
     "deactivated": "devredışı bırakıldı",
     "status": "Durum",
     "firmware": "Yazılım versiyonu",
-    "baseversion": "Base version",
-    "deprecationStatus": "Deprecation Status",
+    "baseversion": "Temel sürüm",
+    "deprecationStatus": "Destek durumu",
     "hardware": "Donanım modeli",
     "visible": "Harita üzerinde görünür",
     "update": "Otomatik güncelleme",
-    "domain": "Domain",
+    "domain": "Alan adı",
     "gateway": "Geçit",
     "coordinates": "Koordinatlar",
-    "contact": "İlişki",
+    "contact": "İletişim",
     "primaryMac": "Birincil MAC",
     "id": "Düğüm kimliği",
     "firstSeen": "İlk görülme",
@@ -34,27 +34,28 @@
     "nexthop": "Bir sonraki atlama",
     "selectedGatewayIPv4": "Seçili Ipv4-ağ geçidi",
     "selectedGatewayIPv6": "Seçili Ipv6-ağ geçidi",
-    "link": "Bağlantı ||| Bağlantılar",
-    "node": "Düğüm ||| Düğümler",
+    "node": "Düğüm |||| Düğümler",
     "new": "Yeni düğümler",
     "missing": "Kaybolan düğümler",
     "chartName": "Ad",
     "chartMean": "Ortalama",
     "chartLast": "Son",
     "chartMax": "Maks",
-    "chartMin": "Min"
+    "chartMin": "Min",
+    "chartNoData": "%{name}: Veri yok",
+    "chartError": "%{name}: Grafik yüklenirken hata oluştu"
   },
   "location": {
     "location": "Konum",
     "latitude": "Enlem",
     "longitude": "Boylam",
-    "copy": "Kopya"
+    "copy": "Kopyala"
   },
   "sidebar": {
     "nodeFilter": "Düğüm Filtresi",
-    "nodes": "%{total} düğümler, %{online} çevrimiçi düğümler dahil",
-    "clients": "%{smart_count} müşteri ile |||| %{smart_count} müşteriler ile",
-    "gateway": "%{smart_count} geçit üzerinde |||| %{smart_count} geçitler üzerinde",
+    "nodes": "%{total} düğüm, %{online} çevrimiçi düğüm dahil",
+    "clients": "%{smart_count} müşteri ile |||| %{smart_count} müşteri ile",
+    "gateway": "%{smart_count} geçit üzerinde |||| %{smart_count} geçit üzerinde",
     "lastUpdate": "Son güncelleme",
     "nodeNew": "yeni",
     "nodeOnline": "çevrimiçi",
@@ -64,42 +65,20 @@
     "actual": "Mevcut",
     "stats": "İstatistikler",
     "about": "Hakkında",
-    "toggle": "Kenar çubuğunu değiştir"
+    "toggle": "Kenar çubuğunu değiştir",
+    "devicePicturesAttribution": "<h3>Cihaz görselleri atfı</h3><p>Donanım görselleri şu adreste mevcuttur: %{pictures_source} Lisans: %{pictures_license}</p>"
   },
   "button": {
     "switchView": "Görünümü Değiştir",
     "location": "Koordinatları seç",
-    "tracking": "Yerelleştirme",
+    "tracking": "Konum bulma",
     "theme": {
       "light": "Açık (sonraki: koyu)",
       "dark": "Koyu (sonraki: oto)",
       "auto": "Oto (sonraki: açık)"
-    }
-  },
-  "momentjs": {
-    "calendar": {
-      "sameDay": "[Bugün] LT",
-      "nextDay": "[Yarın] LT",
-      "nextWeek": "dddd [at] LT",
-      "lastDay": "[Dün] LT",
-      "lastWeek": "[Last] dddd [at] LT",
-      "sameElse": "L"
     },
-    "relativeTime": {
-      "future": "%s içinde",
-      "past": "%s önce",
-      "s": "birkaç saniye",
-      "m": "bir dakika",
-      "mm": "%d dakikalar",
-      "h": "bir saat",
-      "hh": "%d saatler",
-      "d": "bir gün",
-      "dd": "%d günler",
-      "M": "bir ay",
-      "MM": "%d aylar",
-      "y": "bir yıl",
-      "yy": "%d yıllar"
-    }
+    "fullscreen": "Tam ekranı aç/kapat",
+    "ruler": "Cetvel"
   },
   "yes": "evet",
   "no": "hayır",
@@ -107,5 +86,10 @@
   "others": "diğer",
   "none": "hiçbiri",
   "remove": "kaldır",
-  "close": "kapat"
+  "close": "kapat",
+  "deprecation": "kullanımdan kalkıyor",
+  "deprecation-text": "Bu düğüm kullanımdan kalkıyor ve yakında desteklenmeyecek. Daha fazla bilgi: <a href='https://openwrt.org/supported_devices/864_warning'>8/64 warning</a>.<br>Cihazın sahibiyseniz lütfen modern bir cihazla değiştirin!",
+  "eol": "kullanım ömrü doldu",
+  "eol-text": "Bu düğümün kullanım ömrü doldu ve artık desteklenmiyor. Daha fazla bilgi: <a href='https://openwrt.org/supported_devices/432_warning'>4/32 warning</a>.<br>Cihazın sahibiyseniz lütfen modern bir cihazla değiştirin!",
+  "loading": "%{name} grafiği (oluşturuluyor)"
 }

@@ -1,5 +1,5 @@
 import Navigo, { Match } from "navigo";
-import { Language } from "./language.js";
+import { appLocale, Language } from "./language.js";
 import { Link, Node, NodeId } from "./node.js";
 import { ObjectsLinksAndNodes } from "../datadistributor.js";
 import { MESHVIEWER_ROUTE_PATTERN } from "./routerUtils.js";
@@ -120,7 +120,9 @@ export class Router extends Navigo {
       lng,
     };
 
-    if (lang && lang !== this.state.lang && lang === this.language.getLocale(lang)) {
+    // Only a supported language or an alias of one: anything else falls back to the default.
+    const locale = lang && appLocale(lang);
+    if (lang && locale !== this.state.lang && locale === this.language.getLocale(lang)) {
       console.debug("Language change reload");
       location.hash = this.generateLink().substring(1);
       location.reload();
@@ -251,8 +253,9 @@ export class Router extends Navigo {
   }
 
   getLang() {
-    const lang = location.hash.match(/^\/?#?\/(\w{2})\//);
-    if (lang) {
+    const lang = location.hash.match(/^\/?#?\/(\w{2})(?=[/?]|$)/);
+    // An unsupported language must not replace the browser's with the default.
+    if (lang && appLocale(lang[1]!) === this.language.getLocale(lang[1])) {
       this.state.lang = this.language.getLocale(lang[1]);
       return lang[1];
     }

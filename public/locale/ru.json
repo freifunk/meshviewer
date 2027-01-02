@@ -3,9 +3,9 @@
     "all": "Все узлы",
     "nodes": "Узлы",
     "uptime": "Время работы",
-    "links": "Ссылки",
+    "links": "Связи",
     "clients": "Клиенты",
-    "localClients": "Clients in the local cloud",
+    "localClients": "Клиенты в локальном облаке",
     "distance": "Расстояние",
     "connectionType": "Тип подключения",
     "tq": "Качество связи",
@@ -16,8 +16,8 @@
     "deactivated": "деактивировано",
     "status": "Статус",
     "firmware": "Версия прошивки",
-    "baseversion": "Base version",
-    "deprecationStatus": "Deprecation Status",
+    "baseversion": "Базовая версия",
+    "deprecationStatus": "Статус поддержки",
     "hardware": "Тип оборудования",
     "visible": "Видно на карте",
     "update": "Автообновление",
@@ -34,15 +34,16 @@
     "nexthop": "Следующий скачок",
     "selectedGatewayIPv4": "Выбранный шлюз ipv4",
     "selectedGatewayIPv6": "Выбранный шлюз ipv6",
-    "link": "Ссылка |||| Ссылки",
-    "node": "Узел |||| Узлы",
+    "node": "Узел |||| Узла |||| Узлов",
     "new": "Новые узлы",
     "missing": "Исчезнувшие узлы",
     "chartName": "Название",
     "chartMean": "Среднее",
     "chartLast": "Последнее",
     "chartMax": "Макс",
-    "chartMin": "Мин"
+    "chartMin": "Мин",
+    "chartNoData": "%{name}: Нет данных",
+    "chartError": "%{name}: Ошибка загрузки графика"
   },
   "location": {
     "location": "Расположение",
@@ -52,11 +53,11 @@
   },
   "sidebar": {
     "nodeFilter": "Фильтр узлов",
-    "nodes": "%{total} узлов, включая %{online} узлов онлайн",
-    "clients": "с %{smart_count} клиентом |||| с %{smart_count} клиентами",
-    "gateway": "на %{smart_count} шлюзе |||| на %{smart_count} шлюзах",
+    "nodes": "Узлов: %{total}, из них онлайн: %{online} ·",
+    "clients": "с %{smart_count} клиентом |||| с %{smart_count} клиентами |||| с %{smart_count} клиентами",
+    "gateway": "· на %{smart_count} шлюзе |||| · на %{smart_count} шлюзах |||| · на %{smart_count} шлюзах",
     "lastUpdate": "Последнее обновление",
-    "nodeNew": "Узел новый",
+    "nodeNew": "Новый узел",
     "nodeOnline": "Узел в сети",
     "nodeOffline": "Узел не в сети",
     "nodeUplink": "Uplink",
@@ -64,7 +65,8 @@
     "actual": "Текущее",
     "stats": "Статистика",
     "about": "О продукте",
-    "toggle": "Включить панель"
+    "toggle": "Включить панель",
+    "devicePicturesAttribution": "<h3>Авторство изображений устройств</h3><p>Изображения оборудования доступны по адресу %{pictures_source} под лицензией %{pictures_license}</p>"
   },
   "button": {
     "switchView": "Переключить вид",
@@ -74,32 +76,9 @@
       "light": "Светлая (далее: тёмная)",
       "dark": "Тёмная (далее: авто)",
       "auto": "Авто (далее: светлая)"
-    }
-  },
-  "momentjs": {
-    "calendar": {
-      "sameDay": "[Сегодня в] LT",
-      "nextDay": "[Завтра в] LT",
-      "nextWeek": "dddd [в] LT",
-      "lastDay": "[Вчера в] LT",
-      "lastWeek": "[Последний] dddd [в] LT",
-      "sameElse": "L"
     },
-    "relativeTime": {
-      "future": "в %s",
-      "past": "%s назад",
-      "s": "несколько секунд",
-      "m": "минута",
-      "mm": "%d минут",
-      "h": "час",
-      "hh": "%d часов",
-      "d": "день",
-      "dd": "%d дней",
-      "M": "месяц",
-      "MM": "%d месяцев",
-      "y": "год",
-      "yy": "%d лет"
-    }
+    "fullscreen": "Полноэкранный режим",
+    "ruler": "Линейка"
   },
   "yes": "да",
   "no": "нет",
@@ -107,5 +86,10 @@
   "others": "другие",
   "none": "нет",
   "remove": "убрать",
-  "close": "закрыть"
+  "close": "закрыть",
+  "deprecation": "устарел",
+  "deprecation-text": "Этот узел устарел и скоро перестанет поддерживаться. Подробнее: <a href='https://openwrt.org/supported_devices/864_warning'>8/64 warning</a>.<br>Если вы владелец, замените его на современное устройство!",
+  "eol": "конец поддержки",
+  "eol-text": "Срок службы этого узла закончился, он больше не поддерживается. Подробнее: <a href='https://openwrt.org/supported_devices/432_warning'>4/32 warning</a>.<br>Если вы владелец, замените его на современное устройство!",
+  "loading": "График %{name} (создаётся)"
 }

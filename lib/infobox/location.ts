@@ -1,4 +1,4 @@
-import { _ } from "../utils/language.js";
+import { _, languageTag } from "../utils/language.js";
 import * as helper from "../utils/helper.js";
 import { TargetLocation } from "../utils/router.js";
 
@@ -16,7 +16,7 @@ export const location = function (el: HTMLElement, position: TargetLocation) {
         "&lon=" +
         position.lng +
         "&zoom=18&addressdetails=0&accept-language=" +
-        _.locale(),
+        languageTag(_.locale()),
     )
     .then(function (result) {
       if (result.display_name) {

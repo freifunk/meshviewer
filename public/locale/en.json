@@ -34,7 +34,6 @@
     "nexthop": "Nexthop",
     "selectedGatewayIPv4": "Selected ipv4-gateway",
     "selectedGatewayIPv6": "Selected ipv6-gateway",
-    "link": "Link |||| Links",
     "node": "Node |||| Nodes",
     "new": "New nodes",
     "missing": "Disappeared nodes",
@@ -79,31 +78,6 @@
       "light": "Light (next: dark)",
       "dark": "Dark (next: auto)",
       "auto": "Auto (next: light)"
-    }
-  },
-  "momentjs": {
-    "calendar": {
-      "sameDay": "[Today at] LT",
-      "nextDay": "[Tomorrow at] LT",
-      "nextWeek": "dddd [at] LT",
-      "lastDay": "[Yesterday at] LT",
-      "lastWeek": "[Last] dddd [at] LT",
-      "sameElse": "L"
-    },
-    "relativeTime": {
-      "future": "in %s",
-      "past": "%s ago",
-      "s": "a few seconds",
-      "m": "a minute",
-      "mm": "%d minutes",
-      "h": "an hour",
-      "hh": "%d hours",
-      "d": "a day",
-      "dd": "%d days",
-      "M": "a month",
-      "MM": "%d months",
-      "y": "a year",
-      "yy": "%d years"
     }
   },
   "yes": "yes",

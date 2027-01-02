@@ -1,40 +1,33 @@
 import moment from "moment";
+// The "dist" files extend the same moment instance as the import above.
+import "moment/dist/locale/cs";
+import "moment/dist/locale/de";
+import "moment/dist/locale/fr";
+import "moment/dist/locale/ru";
+import "moment/dist/locale/tr";
 import { getJSON } from "./http.js";
 import Polyglot from "node-polyglot";
 import { Router } from "./router.js";
 
 export type LanguageCode = string;
 
+// Each locale import above selects itself.
+moment.locale("en");
+
+// The app's code for Czech is "cz", in file names and URLs. Browsers, servers and moment call it "cs".
+export const languageTag = (locale: LanguageCode) => (locale === "cz" ? "cs" : locale);
+export const appLocale = (tag: LanguageCode) => tag.replace(/^cs(?![a-z])/i, "cz");
+
 export let _: Polyglot & { phrases?: Record<string, string> } = new Polyglot({
   phrases: {},
   allowMissing: true,
 });
 
-type RelativeTimeFn = (n: number, withoutSuffix: boolean) => string;
-
-/**
- * Some languages need another grammatical case without a suffix: "vor 3 Tagen" (3 days ago),
- * but "3 Tage" (3 days) for the uptime. A locale can provide these forms as
- * relativeTimeWithoutSuffix; without them relativeTime is used for both.
- */
-export function relativeTimeSpec(momentjs: {
-  relativeTime?: Record<string, string>;
-  relativeTimeWithoutSuffix?: Record<string, string>;
-}): Record<string, string | RelativeTimeFn> | undefined {
-  const { relativeTime, relativeTimeWithoutSuffix } = momentjs;
-  if (!relativeTime || !relativeTimeWithoutSuffix) {
-    return relativeTime;
-  }
-  const spec: Record<string, string | RelativeTimeFn> = { ...relativeTime };
-  for (const [key, plain] of Object.entries(relativeTimeWithoutSuffix)) {
-    const suffixed = relativeTime[key];
-    if (key === "future" || key === "past" || suffixed === undefined) {
-      continue;
-    }
-    spec[key] = (n, withoutSuffix) => (withoutSuffix ? plain : suffixed).replace("%d", String(n));
-  }
-  return spec;
-}
+// Polyglot does not know "cz".
+const czechPlurals = {
+  pluralTypes: { czech: (n: number) => (n === 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2) },
+  pluralTypeToLanguages: { czech: ["cz"] },
+};
 
 export const Language = function () {
   let router: Router;
@@ -61,7 +54,8 @@ export const Language = function () {
   }
 
   function getLocale(input?: LanguageCode): LanguageCode {
-    const language: LanguageCode = input || (navigator.languages && navigator.languages[0]) || navigator.language;
+    const requested: LanguageCode = input || (navigator.languages && navigator.languages[0]) || navigator.language;
+    const language = appLocale(requested);
     const defaultLocale = config.supportedLocale[0];
     if (defaultLocale === undefined) {
       throw new Error("config.supportedLocale must contain at least one locale");
@@ -77,44 +71,18 @@ export const Language = function () {
     return locale;
   }
 
-  interface TranslationData {
-    momentjs?: {
-      calendar?: Record<string, string>;
-      relativeTime?: Record<string, string>;
-      relativeTimeWithoutSuffix?: Record<string, string>;
-    };
-    [k: string]: unknown;
-  }
-
-  function setTranslation(translationJson: TranslationData) {
-    _.extend(translationJson);
-
-    if (moment.locale(_.locale()) !== _.locale() && translationJson.momentjs) {
-      moment.defineLocale(_.locale(), {
-        longDateFormat: {
-          LT: "HH:mm",
-          LTS: "HH:mm:ss",
-          L: "DD.MM.YYYY",
-          LL: "D. MMMM YYYY",
-          LLL: "D. MMMM YYYY HH:mm",
-          LLLL: "dddd, D. MMMM YYYY HH:mm",
-        },
-        calendar: translationJson.momentjs.calendar,
-        relativeTime: relativeTimeSpec(translationJson.momentjs),
-      });
-    }
-  }
-
   function init(routing: Router) {
     router = routing;
     /** global: _ */
-    _ = new Polyglot({ locale: getLocale(routing.getLang() ?? undefined), allowMissing: true });
-    getJSON<TranslationData>("locale/" + _.locale() + ".json?" + config.cacheBreaker)
-      .then(setTranslation)
+    const locale = getLocale(routing.getLang() ?? undefined);
+    _ = new Polyglot({ locale, allowMissing: true, pluralRules: locale === "cz" ? czechPlurals : undefined });
+    moment.locale([languageTag(locale), "en"]);
+    getJSON<object>("locale/" + _.locale() + ".json?" + config.cacheBreaker)
+      .then((translation) => _.extend(translation))
       .catch(function (e: unknown) {
         console.warn("Failed to load translations:", e);
       });
-    document.querySelector("html")!.setAttribute("lang", _.locale());
+    document.querySelector("html")!.setAttribute("lang", languageTag(_.locale()));
   }
 
   return {
