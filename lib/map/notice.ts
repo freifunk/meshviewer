@@ -5,25 +5,29 @@ import { escape } from "../utils/escape.js";
 // geo layer that could not be loaded. Messages are appended, one line each.
 export const Notice = function (map: L.Map) {
   let control: L.Control | undefined;
-  let container: HTMLElement | undefined;
+  let lines: HTMLElement | undefined;
 
   function ensure(): HTMLElement {
-    if (container) {
-      return container;
+    if (lines) {
+      return lines;
     }
     const div = L.DomUtil.create("div", "map-notice");
     L.DomEvent.disableClickPropagation(div);
+    L.DomEvent.disableScrollPropagation(div);
     const close = L.DomUtil.create("button", "map-notice-close", div);
     close.type = "button";
     close.innerHTML = "&times;";
     close.setAttribute("aria-label", "Dismiss");
     close.addEventListener("click", clear);
 
-    control = new L.Control({ position: "bottomleft" });
+    // Only the messages scroll, so the close button stays in place.
+    const list = L.DomUtil.create("div", "map-notice-lines", div);
+
+    control = new L.Control({ position: "bottomright" });
     control.onAdd = () => div;
     control.addTo(map);
-    container = div;
-    return div;
+    lines = list;
+    return list;
   }
 
   function show(message: string) {
@@ -37,7 +41,7 @@ export const Notice = function (map: L.Map) {
       control.remove();
     }
     control = undefined;
-    container = undefined;
+    lines = undefined;
   }
 
   return { show, clear };
