@@ -83,6 +83,8 @@ export const main = () => {
     }
 
     nodes.forEach(function (node) {
+      // Some nodes report no client count, which would break totals and sorting.
+      node.clients ||= 0;
       node.firstseen = moment.utc(node.firstseen).local();
       node.lastseen = moment.utc(node.lastseen).local();
     });
